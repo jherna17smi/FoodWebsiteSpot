@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodSpot – Always Choose Good</title>
+
+  <!-- Google Font -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Font Awesome for Social Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <style>
+    /* Global Reset & Typography */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      color: #111;
+      background: #fff;
+    }
+
+    section {
+      padding: 100px 100px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .col50 {
+      width: 48%;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 20px 100px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+      z-index: 1000;
+    }
+
+    header .logo {
+      color: #111;
+      font-weight: 700;
+      font-size: 1.5rem;
+      text-decoration: none;
+    }
+
+    header .logo span {
+      color: #ff0157;
+    }
+
+    header .navigation {
+      display: flex;
+      list-style: none;
+    }
+
+    header .navigation li {
+      margin-left: 20px;
+    }
+
+    header .navigation li a {
+      text-decoration: none;
+      color: #111;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    header .navigation li a:hover {
+      color: #ff0157;
+    }
+
+    /* Banner / Hero */
+    .banner {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0 100px;
+      background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+        url("https://i.postimg.cc/s29LNR86/bg.jpg");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .banner .content {
+      max-width: 600px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .banner .content h2 {
+      font-size: 3rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .banner .content p {
+      margin-top: 15px;
+      font-weight: 300;
+    }
+
+    /* Buttons */
+    .btn {
+      color: #fff;
+      background-color: #ff0157;
+      padding: 10px 30px;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-top: 40px;
+      display: inline-block;
+      border-radius: 3px;
+      transition: 0.4s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      letter-spacing: 4px;
+      background: #e2004b;
+    }
+
+    /* Titles */
+    .title {
+      width: 100%;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .titleText {
+      color: #111;
+      font-size: 2rem;
+      font-weight: 600;
+    }
+
+    .titleText span {
+      color: #ff0157;
+      font-weight: 700;
+    }
+
+    .title.white {
+      color: #fff;
+    }
+
+    .title.white .titleText {
+      color: #fff;
+    }
+
+    /* About Section */
+    .about .col50 {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .about .col50 p + p {
+      margin-top: 10px;
+    }
+
+    /* Image Box */
+    .imgbx {
+      position: relative;
+      width: 100%;
+      min-height: 250px;
+    }
+
+    .imgbx img {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Menu / Expert / Testimonials Cards */
+    .menu .content,
+    .expert .content,
+    .testimonials .content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .menu .box,
+    .expert .box,
+    .testimonials .box {
+      width: 280px;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .menu .box:hover,
+    .expert .box:hover,
+    .testimonials .box:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .menu .box .imgbx,
+    .expert .box .imgbx,
+    .testimonials .box .imgbx {
+      height: 200px;
+    }
+
+    .menu .box .text,
+    .expert .box .text,
+    .testimonials .box .text {
+      padding: 15px 20px 20px;
+    }
+
+    .menu .box .text h3,
+    .expert .box .text h3,
+    .testimonials .box .text h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    /* Expert Section */
+    .expert {
+      background: #f9fafb;
+    }
+
+    /* Testimonials Section */
+    .testimonials {
+      background: #111;
+      color: #fff;
+    }
+
+    .testimonials .box {
+      background: #1a1a1a;
+    }
+
+    .testimonials .text p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    /* Contact Section */
+    .contact .row {
+      align-items: flex-start;
+    }
+
+    .contactForm {
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .contactForm h3 {
+      margin-bottom: 15px;
+    }
+
+    .contactForm .inputBox {
+      margin-bottom: 15px;
+    }
+
+    .contactForm .inputBox input,
+    .contactForm .inputBox textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 5px;
+      border: 1px solid #ddd;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.3s;
+      resize: vertical;
+    }
+
+    .contactForm .inputBox input:focus,
+    .contactForm .inputBox textarea:focus {
+      border-color: #ff0157;
+    }
+
+    .contactInfo {
+      padding-top: 20px;
+    }
+
+    .contactInfo h3 {
+      margin-top: 10px;
+      font-size: 1rem;
+    }
+
+    .contactInfo p {
+      margin-top: 5px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 20px 100px;
+      text-align: center;
+      background: #111;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .social-links {
+      list-style: none;
+      display: flex;
+      gap: 15px;
+    }
+
+    .social-links li a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.1rem;
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    .social-links li a:hover {
+      color: #ff0157;
+      transform: translateY(-2px);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 991px) {
+      header {
+        padding: 15px 40px;
+      }
+
+      section,
+      .banner {
+        padding: 80px 40px;
+      }
+
+      .banner {
+        padding-top: 120px; /* account for fixed header */
+      }
+
+      .row {
+        flex-direction: column;
+      }
+
+      .col50 {
+        width: 100%;
+        margin-bottom: 30px;
+      }
+
+      footer {
+        padding: 20px 40px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 10px 20px;
+      }
+
+      header .navigation {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      header .navigation li {
+        margin-left: 10px;
+        margin-top: 5px;
+      }
+
+      .banner .content h2 {
+        font-size: 2.3rem;
+      }
+
+      .titleText {
+        font-size: 1.7rem;
+      }
+
+      section {
+        padding: 70px 20px;
+      }
+
+      .banner {
+        padding: 0 20px;
+        padding-top: 120px;
+      }
+
+      footer {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="sticky">
+    <a href="#home" class="logo">Food<span>Spot</span></a>
+    <ul class="navigation">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#expert">Expert</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+    </ul>
+  </header>
+
+  <!-- Banner -->
+  <section class="banner" id="home">
+    <div class="content">
+      <h2>Always Choose Good</h2>
+      <p>Delicious food prepared with passion, delivered fresh to your door.</p>
+      <a href="#menu" class="btn">Our Menu</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="row">
+      <div class="col50">
+        <h2 class="titleText"><span>A</span>bout Us</h2>
+        <p>
+          At FoodSpot, we believe that good food brings people together. Our chefs
+          carefully craft every meal with premium ingredients, bold flavors, and
+          a whole lot of love. From cheesy pizzas to gourmet burgers, we make
+          comfort food that feels like home.
+        </p>
+        <p>
+          Whether you're grabbing a quick bite or planning a cozy dinner,
+          FoodSpot has something on the menu for every craving and every mood.
+        </p>
+      </div>
+      <div class="col50">
+        <div class="imgbx">
+          <!-- Using the pizza image provided -->
+          <img src="https://i.postimg.cc/bNn6d2Fy/Tostones2.jpg" alt="Tostones" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section class="menu" id="menu">
+    <div class="title">
+      <h2 class="titleText"><span>O</span>ur Menu</h2>
+      <p>Handpicked favorites you’ll want to order again and again.</p>
+    </div>
+
+    <div class="content">
+      <!-- Using same image as placeholder; you can replace with your own assets -->
+      <div class="box">
+        <div class="imgbx">
+          <img src="https://i.postimg.cc/13F2DFKZ/pizza.jpg" alt="Pizza" />
+        </div>
+        <div class="text">
+          <h3>Pizza</h3>
+          <p>Cheesy, crispy, and loaded with your favorite toppings.</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="imgbx">
+          <img src="https://i.postimg.cc/sf0N8m6r/burger.jpg" alt="Burger" />
+        </div>
+        <div class="text">
+          <h3>Burger</h3>
+          <p>Juicy grilled patty with fresh veggies and secret sauce.</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="imgbx">
+          <img src="https://i.postimg.cc/ZKC7mN4N/pizza2.jpg" alt="Pizza 2" />
+        </div>
+        <div class="text">
+          <h3>Pizza 2</h3>
+          <p>Loaded pepperoni pizza with extra cheese and herbs.</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="imgbx">
+          <img src="https://i.postimg.cc/D0bXj730/fries.jpg" alt="Fries" />
+        </div>
+        <div class="text">
+          <h3>Fries</h3>
+          <p>Golden, crispy fries with a sprinkle of seasoning.</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="imgbx">
+          <img src="https://i.postimg.cc/9fnSZBmC/sandwich.jpg" alt="Sandwich" />
+        </div>
+        <div class="text">
+          <h3>Sandwich</h3>
+          <p>Freshly toasted sandwich with layers of flavor.</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="imgbx">
+          <img src="https://i.postimg.cc/yYpFVpvK/taco.jpg" alt="Taco" />
+        </div>
+        <div class="text">
+          <h3>Taco</h3>
+          <p>Soft tortillas stuffed with seasoned fillings and salsa.</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="imgbx">
+          <img src="https://i.postimg.cc/yY3NZfsy/cc.jpg" alt="Coffee" />
+        </div>
+        <div class="text">
+          <h3>Coffee</h3>
+          <p>Rich, aromatic coffee to power your day.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="title">
+      <a href="#contact" class="btn">Order Now</a>
+    </div>
+  </section>
+
+  <!-- Experts -->
+  <section class="expert" id="expert">
+    <div class="title">
+      <h2 class="titleText"><span>O</span>ur Experts</h2>
+      <p>Meet the foodie masterminds behind your favorite meals.</p>
+    </div>
+
+    <div class="content">
+      <!-- Reusing pizza image as placeholder -->
+      <div class="box">
+        <div class="imgbx">
+          <img src="https://i.postimg.cc/wx0pBDwf/expert1.jpg" alt="Expert 1" />
+        </div>
+        <div class="text">
+          <h3>Expert 1</h3>
+          <p>Italian cuisine specialist and pizza artist.</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="imgbx">
+          <img src="https://i.postimg.cc/D08Mxjg2/expert2.jpg" alt="Expert 2" />
+        </div>
+        <div class="text">
+          <h3>Expert 2</h3>
+          <p>Burger grill master and flavor designer.</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="imgbx">
+          <img src="https://i.postimg.cc/g0t53byF/expert3.jpg" alt="Expert 3" />
+        </div>
+        <div class="text">
+          <h3>Expert 3</h3>
+          <p>Sandwich and brunch creativity lead.</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="imgbx">
+          <img src="https://i.postimg.cc/D0nqZ8Wb/expert4.jpg" alt="Expert 4" />
+        </div>
+        <div class="text">
+          <h3>Expert 4</h3>
+          <p>Street taco and fries innovator.</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="imgbx">
+          <img src="https://i.postimg.cc/Wzds07qX/expert5.jpg" alt="Expert 5" />
+        </div>
+        <div class="text">
+          <h3>Expert 5</h3>
+          <p>Coffee specialist and dessert pairing expert.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials (Happy Customers) -->
+  <section class="testimonials" id="testimonials">
+    <div class="title white">
+      <h2 class="titleText"><span>W</span>hat Our Customers Say</h2>
+      <p>Real stories from people who love FoodSpot.</p>
+    </div>
+
+    <div class="content">
+      <div class="box">
+        <div class="imgbx">
+          <img src="https://i.postimg.cc/13F2DFKZ/pizza.jpg" alt="Customer 1" />
+        </div>
+        <div class="text">
+          <h3>Customer 1</h3>
+          <p>
+            “Best pizza in town! The crust is perfect and the toppings are always
+            fresh. FoodSpot is my Friday-night tradition.”
+          </p>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="imgbx">
+          <img src="https://i.postimg.cc/13F2DFKZ/pizza.jpg" alt="Customer 2" />
+        </div>
+        <div class="text">
+          <h3>Customer 2</h3>
+          <p>
+            “Their burgers and fries are my go-to comfort meal. Fast delivery,
+            great taste, every single time.”
+          </p>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="imgbx">
+          <img src="https://i.postimg.cc/13F2DFKZ/pizza.jpg" alt="Customer 3" />
+        </div>
+        <div class="text">
+          <h3>Customer 3</h3>
+          <p>
+            “I love the tacos and coffee combo – perfect for late-night study
+            sessions. Highly recommend FoodSpot!”
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact (Contact Form) -->
+  <section class="contact" id="contact">
+    <div class="title">
+      <h2 class="titleText"><span>C</span>ontact Us</h2>
+      <p>Got a question, special request, or big craving? Reach out to FoodSpot!</p>
+    </div>
+
+    <div class="row">
+      <div class="col50">
+        <form class="contactForm">
+          <h3>Send a Message</h3>
+
+          <div class="inputBox">
+            <input type="text" placeholder="Full Name" required />
+          </div>
+
+          <div class="inputBox">
+            <input type="email" placeholder="Email Address" required />
+          </div>
+
+          <div class="inputBox">
+            <input type="text" placeholder="Subject (Order, Catering, Feedback...)" />
+          </div>
+
+          <div class="inputBox">
+            <textarea rows="5" placeholder="Your Message" required></textarea>
+          </div>
+
+          <div class="inputBox">
+            <button type="submit" class="btn">Send Message</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="col50 contactInfo">
+        <h3>Visit Us</h3>
+        <p>123 Food Lane<br />Flavor City, FS 56789</p>
+
+        <h3>Call</h3>
+        <p>+1 (555) 123-4567</p>
+
+        <h3>Email</h3>
+        <p>hello@foodspot.com</p>
+
+        <h3>Hours</h3>
+        <p>Mon – Sun: 11:00 AM – 11:00 PM</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer with Social Links -->
+  <footer>
+    <div class="footer-inner">
+      <p>© 2025 FoodSpot. All rights reserved.</p>
+      <ul class="social-links">
+        <li>
+          <a href="#" aria-label="FoodSpot on Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+        </li>
+        <li>
+          <a href="#" aria-label="FoodSpot on Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+        </li>
+        <li>
+          <a href="#" aria-label="FoodSpot on Twitter">
+            <i class="fab fa-x-twitter"></i>
+          </a>
+        </li>
+        <li>
+          <a href="#" aria-label="FoodSpot on TikTok">
+            <i class="fab fa-tiktok"></i>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
